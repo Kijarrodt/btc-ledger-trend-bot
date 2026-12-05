@@ -177,7 +177,7 @@ function stateFor(asset: string): AssetState {
 /** Momentum over `bars`: close now vs close `bars` bars ago, or null. */
 function momentum(closes: number[], bars: number): number | null {
   const n = closes.length;
-  if (n <= bars) return null;
+  if (bars < 1 || n <= bars) return null; // a 0-bar momentum is meaningless
   return closes[n - 1] / closes[n - 1 - bars] - 1;
 }
 
